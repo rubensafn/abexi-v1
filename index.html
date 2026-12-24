@@ -43,10 +43,10 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(min-width:760px){#ideia .i{grid-template-columns:1.5fr 1fr}}</style>
 <section id="ideia" class="b"><div class="i"><div><h2>O i é a menor letra da sigla. É dele que sai a luz.</h2><p>Quem exibe cinema independente costuma ser pequeno: uma sala, uma rua, uma equipe. E projeta grande.</p><p>Na marca, o i é o projetor. O pingo é a lente. O resto do nome é o feixe, que nasce estreito e chega enorme na outra ponta. De perto, o mesmo i também é uma pessoa: sem ela, a sessão não começa.</p></div><div id="bigi" aria-hidden="true"></div></div></section>
 
-<style>#feixe{height:380vh;background:var(--cream);color:var(--wine)}#feixe .st{padding:96px max(5vw,20px) 24px}#feixe .i{width:100%}#feixe h2{margin-bottom:0}
-#geo{margin:clamp(26px,5vh,60px) 0}#geo svg{width:100%;height:auto;max-height:43vh;overflow:visible}#steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}#steps li{font-size:clamp(19px,1.7vw,24px);line-height:1.35;font-weight:600;padding:8px 0 8px 22px;position:relative;opacity:.38;transition:opacity .35s}#steps li::before{content:"";position:absolute;left:0;top:17px;width:11px;height:11px;border-radius:50%;background:currentColor;transition:background .35s,transform .35s}#steps li.at{opacity:1}#steps li.at::before{background:var(--or);transform:scale(1.35)}
-@media(min-width:900px){#steps{grid-template-columns:repeat(3,1fr);gap:28px}}@media(prefers-reduced-motion:reduce){#steps li{opacity:1}}</style>
-<section id="feixe" class="pin"><div class="st"><div class="i"><h2>Toda letra segue a mesma luz.</h2><div id="geo"></div><ol id="steps"><li>A lente do i acende.</li><li>As linhas montam o grid.</li><li>As letras saem dela e param no lugar.</li></ol></div></div></section>
+<style>#feixe{height:260vh;background:var(--cream);color:var(--wine)}#feixe .st{padding:96px max(5vw,20px) 24px}#feixe .i{width:100%}#feixe h2{margin-bottom:.35em}
+#geo{margin:clamp(26px,5vh,60px) 0}#geo svg{width:100%;height:auto;max-height:39vh;overflow:visible}#feixe p{margin:0}
+</style>
+<section id="feixe" class="pin"><div class="st"><div class="i"><h2>Toda letra segue a mesma luz.</h2><p>As linhas de cima e de baixo encostam na lente e guiam cada letra. A base do i fica na mesma linha da base do A, e isso segura a palavra no chão.</p><div id="geo"></div></div></div></section>
 
 <style>#sol{height:260vh;position:relative}#sol>div{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}#sol canvas{position:absolute;inset:0;width:100%;height:100%}
 #sol .t{position:relative;padding:90px max(5vw,20px) max(34px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--wine) 46%)}#sol h2{margin-bottom:.25em}#sol p{margin:0}
@@ -282,24 +282,9 @@ $('bigi').innerHTML=svg('0 0 304 760',`<path id="ist" fill="${C.wine}" d="${rect
 track($('ideia'),p=>{const e=eo(cl(p*1.05));$('ist').setAttribute('transform',`translate(0 ${(1-e)*430})`);$('iln').setAttribute('transform',`translate(0 ${-(1-eo(seg(p,.25,1)))*420})`)});
 /* geometria */
 const L=LOGO_I.lens,by=M*RB,far=-RB-60;
-const gu=by/4,gx0=-RB-3040,Ul=.84+.72+.66+.82+.0447*3,ed=[];{let t=0;[.84,.72,.66,.82].forEach(w=>{ed.push(t,t+w);t+=w+.0447})}
-const ex=ed.map(t=>-RB*Math.exp(Math.log(RA/RB)*t/Ul)),gr=[];for(let y=-6;y<=6;y++)gr.push(`M${gx0} ${y*gu}H1400`);for(let x=Math.ceil(gx0/gu);x*gu<1400;x++)gr.push(`M${x*gu} ${-6*gu}V${6*gu}`);
-const ray=k=>`M${L.x} ${n1(L.x*M*k)}L${gx0} ${n1(gx0*M*k)}`,ns='fill="none" vector-effect="non-scaling-stroke"',ld=toD(LOGO);
-$('geo').innerHTML=svg(`${-RB-70} ${-6*gu} ${RB-560} ${12*gu}`,`<defs><clipPath id="lc"><rect id="lr" x="0" y="-2000" width="0" height="4000"/></clipPath></defs>
-<path id="gb" ${ns} stroke="${C.wine}" stroke-opacity=".13" stroke-width="1" d="${gr.join('')}"/>
-<g clip-path="url(#lc)"><path ${ns} stroke="${C.or}" stroke-width="1" stroke-opacity=".55" d="${ray(.5)}${ray(-.5)}${ray(0)}"/><path ${ns} stroke="${C.or}" stroke-width="1.6" d="${ray(1)}${ray(-1)}"/><path ${ns} stroke="${C.wine}" stroke-width="1.2" stroke-dasharray="6 5" d="M${gx0} ${by}H${LOGO_I.stem.x+LOGO_I.stem.w}"/><path ${ns} stroke="${C.or}" stroke-width="1" d="${ex.map(x=>`M${n1(x)} ${-by-gu}V${by+gu}`).join('')}"/></g>
-<circle id="gr" ${ns} cx="${L.x}" cy="0" r="${L.r*1.5}" stroke="${C.or}" stroke-width="1.2"/>
-<g id="gh">${[0,1,2,3,4].map(()=>`<path ${ns} stroke="${C.wine}" stroke-width="1" d="${ld}"/>`).join('')}</g><g id="gw">${P(ld,C.wine)}</g>
-<path id="gs" fill="${C.or}" d="${rectD(LOGO_I.stem.x,LOGO_I.stem.y,LOGO_I.stem.w,LOGO_I.stem.h)}"/><circle id="gl" cx="${L.x}" cy="0" r="${L.r}" fill="${C.or}"/>`,'role="img" aria-label="Grid de construção: da lente do i saem as linhas que guiam as letras de ABEXi"');
-const about=k=>`translate(${L.x} 0) scale(${k}) translate(${-L.x} 0)`,li=[...$('steps').children];
-const gh=[...$('gh').children];
-track($('feixe'),p=>{const a=eo(seg(p,.02,.14)),b=eio(seg(p,.14,.44)),c=eo(seg(p,.46,.88)),f=seg(p,.46,.7);
-  $('gl').setAttribute('transform',about(.3+.7*a));$('gr').setAttribute('transform',about(.6+.4*a));$('gr').setAttribute('opacity',a);
-  $('gs').setAttribute('transform',`translate(0 ${by}) scale(1 ${Math.max(.001,a)}) translate(0 ${-by})`);
-  const w=(L.x-gx0)*b;$('lr').setAttribute('x',L.x-w);$('lr').setAttribute('width',w+400);
-  $('gw').setAttribute('transform',about(Math.max(.001,c)));$('gw').setAttribute('opacity',f*f);
-  const tr=Math.sin(Math.PI*seg(p,.46,.9));gh.forEach((e,i)=>{e.setAttribute('transform',about(Math.max(.001,c*(1-(i+1)*.13*(1-c*.35)))));e.setAttribute('opacity',(tr*(.6-i*.1)).toFixed(3))});
-  const k=RM_?3:p<.14?0:p<.46?1:2;li.forEach((e,i)=>e.classList.toggle('at',i===k||k===3))},true);
+$('geo').innerHTML=svg(`${-RB-70} ${-by-70} ${RB-520} ${2*by+140}`,`<g fill="none" stroke="${C.or}" stroke-width="5"><path d="M0 0L${far} ${far*M}M0 0L${far} ${-far*M}"/><path d="M${far} ${by}H-560" stroke-dasharray="16 14"/><path d="M${far} 0H-560" stroke-dasharray="4 16" stroke-linecap="round"/></g><g id="gw">${P(toD(LOGO),C.wine)}</g>${P(LOGO_I.d,C.or)}`,'preserveAspectRatio="xMinYMid meet" role="img" aria-label="Linhas de construção da marca"');
+const about=k=>`translate(${L.x} 0) scale(${k}) translate(${-L.x} 0)`;
+track($('feixe'),p=>$('gw').setAttribute('transform',about(.12+.88*eio(seg(p,.06,.8)))),true);
 /* projetor */
 const SW=[[C.sun,C.wine,C.or],[C.wine,C.cream,C.or],[C.or,C.wine,C.cream],[C.vio,C.cream,C.sun],[C.mag,C.wine,C.cream]];let sw=0,auto=!RM_;
 function split(t){const w=t.trim().split(/\s+/);if(t.length<11||w.length<2)return[t];let b=1e9,r=[t];for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),z=w.slice(i).join(' '),d=Math.abs(a.length-z.length);if(d<b){b=d;r=[a,z]}}return r}
